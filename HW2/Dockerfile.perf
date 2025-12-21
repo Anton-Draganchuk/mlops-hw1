@@ -1,0 +1,11 @@
+FROM nvcr.io/nvidia/tritonserver:25.08-py3
+
+# This image is intended to be used as a lightweight perf_analyzer runner.
+# Example:
+#   docker run --rm --net=host -e CUDA_VISIBLE_DEVICES=0 \
+#     -v /path/to/model_repository:/models \
+#     perf-analyzer \
+#     perf_analyzer --model-name=vit_ensemble --concurrency-range=1:4 --shape RAW_IMAGE:1
+
+ENTRYPOINT ["perf_analyzer"]
+CMD ["--help"]

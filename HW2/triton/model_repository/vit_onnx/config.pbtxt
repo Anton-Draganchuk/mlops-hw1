@@ -1,0 +1,24 @@
+name: "vit_onnx"
+platform: "onnxruntime_onnx"
+max_batch_size: 8
+default_model_filename: "vit_proj32.onnx"
+
+input [
+  {
+    name: "PIXEL_VALUES"
+    data_type: TYPE_FP32
+    dims: [ 3, 224, 224 ]
+  }
+]
+
+output [
+  {
+    name: "PROJ32"
+    data_type: TYPE_FP32
+    dims: [ 32 ]
+  }
+]
+
+instance_group [
+  { kind: KIND_CPU }
+]

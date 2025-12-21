@@ -1,0 +1,46 @@
+name: "vit_ensemble"
+platform: "ensemble"
+max_batch_size: 8
+
+input [
+  {
+    name: "RAW_IMAGE"
+    data_type: TYPE_STRING
+    dims: [ 1 ]
+  }
+]
+
+output [
+  {
+    name: "PROJ32"
+    data_type: TYPE_FP32
+    dims: [ 32 ]
+  }
+]
+
+ensemble_scheduling {
+  step {
+    model_name: "preprocess"
+    model_version: 1
+    input_map {
+      key: "RAW_IMAGE"
+      value: "RAW_IMAGE"
+    }
+    output_map {
+      key: "PIXEL_VALUES"
+      value: "PIXEL_VALUES"
+    }
+  }
+  step {
+    model_name: "vit_onnx"
+    model_version: 1
+    input_map {
+      key: "PIXEL_VALUES"
+      value: "PIXEL_VALUES"
+    }
+    output_map {
+      key: "PROJ32"
+      value: "PROJ32"
+    }
+  }
+}
