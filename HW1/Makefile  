@@ -1,0 +1,18 @@
+.PHONY: build wheel install clean docker-build docker-run
+
+build:
+\tpython3 -m build
+
+wheel: build
+
+install:
+\tpip install dist/*.whl
+
+clean:
+\trm -rf build dist *.egg-info
+
+docker-build:
+\tdocker build -t mlops-hw1 .
+
+docker-run:
+\tdocker run --rm mlops-hw1

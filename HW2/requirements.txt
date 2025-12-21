@@ -1,0 +1,9 @@
+torch>=2.3
+transformers>=4.40
+onnx>=1.16
+onnxruntime>=1.18
+numpy
+onnxscript
+thop
+Pillow
+tritonclient[http]>=2.51
